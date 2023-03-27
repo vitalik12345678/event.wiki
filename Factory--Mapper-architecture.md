@@ -20,7 +20,7 @@ public class Note {
     private String title;
     private String content;
     
-    // Constructor, getters, and setters omitted for brevity
+    // Constructor, getters, and setters 
 }
 
 public class NoteDTO {
@@ -28,7 +28,7 @@ public class NoteDTO {
     private String title;
     private String content;
     
-    // Constructor, getters, and setters omitted for brevity
+    // Constructor, getters, and setters 
 }
 
 public class User {
@@ -36,7 +36,7 @@ public class User {
     private String username;
     private String email;
     
-    // Constructor, getters, and setters omitted for brevity
+    // Constructor, getters, and setters
 }
 
 public class UserDTO {
@@ -44,7 +44,7 @@ public class UserDTO {
     private String username;
     private String email;
     
-    // Constructor, getters, and setters omitted for brevity
+    // Constructor, getters, and setters
 }
 
 public interface Factory<T, D> {
