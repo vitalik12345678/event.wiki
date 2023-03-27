@@ -47,12 +47,6 @@ public class UserDTO {
     // Constructor, getters, and setters
 }
 
-public interface Factory<T, D> {
-    T createEntity();
-    D createDTO();
-}
-
-
 @Component
 public class NoteFactory implements Factory<Note, NoteDTO> {
 
@@ -63,13 +57,13 @@ public class NoteFactory implements Factory<Note, NoteDTO> {
     }
 
     @Override
-    public Note createEntity() {
-        // Implementation of createEntity
+    public Note toEntity(NoteDTO noteDTO) {
+        return entityDTOMapper.noteDTOToEntity(noteDTO);
     }
 
     @Override
-    public NoteDTO createDTO() {
-        // Implementation of createDTO
+    public NoteDTO toDTO(Note note) {
+        return entityDTOMapper.noteToDTO(note);
     }
 }
 
@@ -83,15 +77,16 @@ public class UserFactory implements Factory<User, UserDTO> {
     }
 
     @Override
-    public User createEntity() {
-        // Implementation of createEntity
+    public User toEntity(UserDTO userDTO) {
+        return entityDTOMapper.userDTOToEntity(userDTO);
     }
 
     @Override
-    public UserDTO createDTO() {
-        // Implementation of createDTO
+    public UserDTO toDTO(User user) {
+        return entityDTOMapper.userToDTO(user);
     }
 }
+
 
 @Mapper(componentModel = "spring")
 public interface NoteMapper {
