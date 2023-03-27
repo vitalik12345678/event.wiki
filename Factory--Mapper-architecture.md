@@ -65,31 +65,15 @@ public class TagDTO {
 
 public abstract class Factory {
 
-      public Note createNote() {
-        return new Note();
-    }
-
-    public NoteDTO createNoteDTO() {
-        return new NoteDTO();
-    }
+    public abstract Note createNote();
+    public abstract NoteDTO createNoteDTO();
     
-    public User createUser() {
-        return new User();
-    }
+    public abstract User createUser();
+    public abstract UserDTO createUserDTO();
 
-    public UserDTO createUserDTO() {
-        return new UserDTO();
-    }
-
-    public Tag createTag() {
-        return new Tag();
-    }
-
-    public TagDTO createTagDTO() {
-        return new TagDTO();
-    }
+    public abstract Tag createTag();
+    public abstract TagDTO createTagDTO();
 }
-
 
 @Mapper(componentModel = "spring")
 public interface EntityDTOMapper extends Factory {
