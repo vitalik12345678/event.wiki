@@ -1,4 +1,4 @@
-Додаємо залежність в 'pom.xml'
+Adding a dependency to 'pom.xml'
 ```kotlin
         <dependency>
 		<groupId>org.mapstruct</groupId>
@@ -12,11 +12,11 @@
 		<scope>provided</scope>
 	</dependency>
 ```
-Далі нам треба створити інтерфейс-мапер між нашими дто та ентіті.
-Над інтерфейсом ставимо анотацію @Mapper(componentModel = "spring"), додаємо методи які нам потрібно замапити: з дто в етіті і навпаки, або апдейт ентіті з дто(додаємо анотацію @MappingTarget до класу який оновлюємо).
+Next, we have to create a mapper interface between our DTOs and entities. Place the @Mapper(componentModel = "spring") annotation on the interface, and add the methods needed to map: from DTO to entity and vice versa, or update an entity from a DTO (add the @MappingTarget annotation to the class being updated).
 
-Якщо наше дто містить менше полів ніж ентіті, то над методом дто-в-етіті для кожного поля ставимо анотацію @Mapping(target = "поле-етіті", ignore = true).
-Додаю приклад конфігурації мапера:
+If our DTO contains fewer fields than the entity, place the @Mapping(target = "entity-field", ignore = true) annotation on the DTO-to-entity method for each field.
+
+ Here's an example of mapper configuration:
 ```java 
 @Mapper(componentModel = "spring)
 public interface NoteMapper {
@@ -35,9 +35,9 @@ public interface NoteMapper {
 
 }
 ```
-@Mapper(componentModel = "spring") - де componentModel = "spring" вказує MapStruct що цей мапер буде компонентом спрінга
+@Mapper(componentModel = "spring") - where componentModel = "spring" tells MapStruct that this mapper will be a Spring component
 
- Або якщо відрізняється назва полів: 
+Or if the field names differ:
 ```java
 @Mapper
 public interface EmployeeMapper {
