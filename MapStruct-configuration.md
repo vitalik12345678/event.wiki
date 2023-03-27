@@ -34,10 +34,9 @@ public interface NoteMapper {
     void updateNote(NoteDTO noteDTO, @MappingTarget Note note);
 
 }
-
-Щоб отримати 'інстанс' мапера, або в мапері його створюємо як константу і потім до нього звертаємось, або кожен раз через Mappers.getMapper(Class<T>, maperClass)
-
 ```
+Щоб отримати 'інстанс' мапера, або в мапері його створюємо як константу і потім до неї звертаємось, або кожен раз через Mappers.getMapper(Class<T>, maperClass)
+
  Або якщо відрізняється назва полів: 
 ```java
 @Mapper
